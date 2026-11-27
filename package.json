@@ -1,0 +1,311 @@
+{
+  "name": "zovo-flatbuffers-viewer",
+  "displayName": "FlatBuffers Schema Inspector",
+  "description": "Inspect *.fbs FlatBuffers schema files in VS Code: namespace, include, table, struct, enum, union and rpc_service explorer, field ID and default-value table, root_type summary and static compatibility findings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/flatbuffers-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/flatbuffers-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/flatbuffers-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "flatbuffers",
+    "fbs",
+    "schema",
+    "serialization",
+    "rpc",
+    "idl",
+    "flatc",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-fbs.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-fbs.viewer",
+        "displayName": "FlatBuffers Schema Inspector",
+        "selector": [
+          {
+            "filenamePattern": "*.fbs"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoFbs.openWith",
+        "title": "Open in FlatBuffers Schema Inspector",
+        "category": "FlatBuffers Schema Inspector",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "zovoFbs.openSample",
+        "title": "Open the Sample FlatBuffers Schema",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.openWalkthrough",
+        "title": "Get Started",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.supportDeveloper",
+        "title": "Support the developer",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.auditSchema",
+        "title": "Audit FlatBuffers compatibility and alignment (Pro, 1 free try)",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.diffSchemas",
+        "title": "Compare two FlatBuffers schema files (Pro, 1 free try)",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.exportSchemaDocs",
+        "title": "Export FlatBuffers schema reference (Pro, 1 free try)",
+        "category": "FlatBuffers Schema Inspector"
+      },
+      {
+        "command": "zovoFbs.zovoPro.auditSchema",
+        "title": "Zovo Pro: Audit FlatBuffers compatibility and alignment"
+      },
+      {
+        "command": "zovoFbs.zovoPro.diffSchemas",
+        "title": "Zovo Pro: Compare two FlatBuffers schema files"
+      },
+      {
+        "command": "zovoFbs.zovoPro.exportSchemaDocs",
+        "title": "Zovo Pro: Export FlatBuffers schema reference"
+      },
+      {
+        "command": "zovoFbs.zovoTitle.auditSchema",
+        "title": "Zovo Pro: Audit FlatBuffers compatibility and alignment"
+      },
+      {
+        "command": "zovoFbs.zovoTitle.diffSchemas",
+        "title": "Zovo Pro: Compare two FlatBuffers schema files"
+      },
+      {
+        "command": "zovoFbs.zovoTitle.exportSchemaDocs",
+        "title": "Zovo Pro: Export FlatBuffers schema reference"
+      },
+      {
+        "command": "zovoFbs.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFbs.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFbs.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFbs.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFbs.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFbs.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFbs.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoFbs.zovoTitle.auditSchema",
+          "when": "activeCustomEditorId == 'zovo-fbs.viewer' && config.zovoFbs.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFbs.zovoTitle.diffSchemas",
+          "when": "activeCustomEditorId == 'zovo-fbs.viewer' && config.zovoFbs.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFbs.zovoTitle.exportSchemaDocs",
+          "when": "activeCustomEditorId == 'zovo-fbs.viewer' && config.zovoFbs.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoFbs.openWith",
+          "when": "resourceFilename =~ /^.*\\.fbs$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoFbs.zovoPro.auditSchema",
+          "when": "resourceFilename =~ /^.*\\.fbs$/i && !explorerResourceIsFolder && config.zovoFbs.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFbs.zovoPro.diffSchemas",
+          "when": "resourceFilename =~ /^.*\\.fbs$/i && !explorerResourceIsFolder && config.zovoFbs.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFbs.zovoPro.exportSchemaDocs",
+          "when": "resourceFilename =~ /^.*\\.fbs$/i && !explorerResourceIsFolder && config.zovoFbs.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoFbs.auditSchema",
+          "when": "config.zovoFbs.showProTools"
+        },
+        {
+          "command": "zovoFbs.diffSchemas",
+          "when": "config.zovoFbs.showProTools"
+        },
+        {
+          "command": "zovoFbs.exportSchemaDocs",
+          "when": "config.zovoFbs.showProTools"
+        },
+        {
+          "command": "zovoFbs.zovoPro.auditSchema",
+          "when": "false"
+        },
+        {
+          "command": "zovoFbs.zovoPro.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoFbs.zovoPro.exportSchemaDocs",
+          "when": "false"
+        },
+        {
+          "command": "zovoFbs.zovoTitle.auditSchema",
+          "when": "false"
+        },
+        {
+          "command": "zovoFbs.zovoTitle.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoFbs.zovoTitle.exportSchemaDocs",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "FlatBuffers Schema Inspector",
+      "properties": {
+        "zovoFbs.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in FlatBuffers Schema Inspector."
+        },
+        "zovoFbs.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Schema declarations shown on one page."
+        },
+        "zovoFbs.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (compatibility audit, schema diff and reference export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoFbs.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 FlatBuffers schema files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoFbs.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.fbsview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoFbs.start",
+        "title": "Get started with FlatBuffers Schema Inspector",
+        "description": "Inspect *.fbs FlatBuffers schema files in VS Code: namespace, include, table, struct, enum, union and rpc_service explorer, field ID and default-value table, root_type summary and static compatibility findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a FlatBuffers schema file",
+            "description": "Click any *.fbs file in the Explorer, or run Open in FlatBuffers Schema Inspector.\n[Open the sample FlatBuffers schema](command:zovoFbs.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A FlatBuffers schema file open in the inspector showing namespace, root_type, tables, structs, enums, unions, rpc_service definitions, field IDs and static compatibility findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoFbs.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

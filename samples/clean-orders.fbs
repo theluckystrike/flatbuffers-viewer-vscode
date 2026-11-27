@@ -1,0 +1,40 @@
+// Clean FlatBuffers schema with zero compatibility findings
+namespace acme.orders;
+
+file_identifier "ORD1";
+file_extension "ord";
+
+enum OrderStatus : byte {
+  Pending = 0,
+  Confirmed = 1,
+  Shipped = 2,
+  Cancelled = 3
+}
+
+struct Money {
+  amount_cents: int64;
+  currency_code: int32;
+}
+
+table OrderItem {
+  sku: string (id: 0, key);
+  quantity: int32 = 1 (id: 1);
+  unit_price: Money (id: 2);
+}
+
+table OrderEnvelope {
+  order_id: uint64 (id: 0);
+  status: OrderStatus = Pending (id: 1);
+  items: [OrderItem] (id: 2);
+  total: Money (id: 3);
+}
+
+union OrderEvent {
+  OrderEnvelope
+}
+
+rpc_service OrderService {
+  SubmitOrder(OrderEnvelope): OrderEnvelope;
+}
+
+root_type OrderEnvelope;

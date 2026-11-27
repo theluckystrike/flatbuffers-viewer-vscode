@@ -1,0 +1,48 @@
+// Sample FlatBuffers schema with intentional compatibility hazards for inspection
+include "common_types.fbs";
+
+namespace acme.telemetry;
+
+file_identifier "TEL1";
+file_extension "tel";
+
+enum Severity : byte {
+  Debug = 0,
+  Info = 1,
+  Warn = 2,
+  Error = 3
+}
+
+struct GeoPoint {
+  lat: double;
+  lon: double;
+  label: string;
+}
+
+table MetricPayload {
+  name: string (id: 0, required);
+  value: double = 0.0 (id: 1);
+  legacy_tag: string (id: 2, deprecated);
+  region: string (id: 2);
+  sample_rate: int32 = 100 (id: 5);
+}
+
+table LogPayload {
+  message: string (id: 0);
+  severity: Severity = Info (id: 1);
+}
+
+union EventBody {
+  MetricPayload,
+  LogPayload
+}
+
+table TelemetryEnvelope {
+  event_id: uint64 (id: 0);
+  body: EventBody (id: 1);
+  location: GeoPoint (id: 2);
+}
+
+rpc_service TelemetryIngest {
+  Publish(TelemetryEnvelope): LogPayload (streaming: "client");
+}
